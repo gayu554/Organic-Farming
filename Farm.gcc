@@ -1,0 +1,126 @@
+#include<iostream>
+#include<vector>
+#include<string>
+using namespace std;
+
+struct crop{
+    string name;
+    string family;
+    int duration;
+
+};
+struct plot{
+    int Id;
+    double area;
+    string soiltype;
+};
+struct plating{
+    string cropName;
+    int plotId;
+    string date;
+};
+
+class Farm{
+    vector<crop>crops;
+    vector<plot>plots;
+    vector<plating>platings;
+
+public:
+    
+    void addcrop(){
+        crop c;
+
+        cout<<"Enter the crop name=";
+        cin>>c.name;
+        cout<<"Enter the crop family=";
+        cin>>c.family;
+        cout<<"Enter the crop duration=";
+        cin>>c.duration;
+        
+        crops.push_back(c);
+        cout<<"crop added successfully!\n";
+    }
+
+    void addplot(){
+        plot p;
+
+        cout<<"Enter the plot id=";
+        cin>>p.Id;
+        cout<<"Enter the plot area=";
+        cin>>p.area;
+        cout<<"Enter the plot soiltype=";
+        cin>>p.soiltype;
+        
+        plots.push_back(p);
+        cout<<"plot added successfully!\n";
+    }
+
+    void planplating(){
+        if(crops.empty() || plots.empty()){
+            cout<<"please add the crop & plot is first";
+            return;
+        }
+        plating t;
+
+        cout<<"Enter the plotId:";
+        cin>>t.plotId;
+        cout<<"Enter the cropName:";
+        cin>>t.cropName;
+        cout<<"Enter the date:";
+        cin>>t.date;
+        
+        platings.push_back(t);
+        cout<<"plating added successfully!\n";
+    }
+
+    void showcrops(){
+        cout<<"\n == crop list==\n";
+        for(auto &c : crops){
+            cout<<"\nname= "<<c.name <<"\nfamily= " <<c.family<<"\nduration= "<<c.duration;
+        }
+    }
+    void showplots(){
+        cout<<"\n == plot list\n";
+        for(auto &p : plots){
+            cout<<"\nId= "<<p.Id <<"\narea= " <<p.area<<" \nsoiltype= "<<p.soiltype;
+        }
+    }
+    void showplatings(){
+        cout<<"\n == plating list\n";
+        for(auto &t : platings){
+            cout<<"\nplotId= "<<t.plotId <<"\ncropName= " <<t.cropName<<"\ndate= "<<t.date;
+        }
+    }
+};
+
+int main(){
+    Farm farm;
+    int choice;
+    do{
+        cout<<"\n..Organic farming system:";
+        cout<<"\n1.addcrop \n2.addplot \n3.planplating";
+        cout<<"\n4.showcrops \n5.showplots \n6.showplatings \n";
+        cout<<"7.exit\n";
+        cout<<"Enter the choice:";
+        cin>>choice;
+
+        switch (choice){
+            case 1 : farm.addcrop();
+            break;
+            case 2 : farm.addplot();
+            break;
+            case 3 : farm.planplating();
+            break;
+            case 4 : farm.showcrops();
+            break;
+            case 5 : farm.showplots();
+            break;
+            case 6 : farm.showplatings();
+            break;
+            case 7 : cout<<"Exiting ...\n";
+            break;
+            default : cout<<"Invalid choice:\n";
+        }
+    } while(choice!=7);
+    return 0;
+}
